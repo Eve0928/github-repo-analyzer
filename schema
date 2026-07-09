@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS repositories (
+    repo_id INTEGER PRIMARY KEY,        
+    name TEXT NOT NULL,
+    owner TEXT NOT NULL,
+    language TEXT,
+    stars INTEGER,
+    forks INTEGER,
+    open_issues_count INTEGER,
+    created_at TEXT,
+    last_pushed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS contributors (
+    contributor_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS repo_contributors (
+    repo_id INTEGER REFERENCES repositories(repo_id),
+    contributor_id INTEGER REFERENCES contributors(contributor_id),
+    contributions INTEGER,
+    PRIMARY KEY (repo_id, contributor_id)
+);
+
+CREATE TABLE IF NOT EXISTS issues (
+    issue_id INTEGER PRIMARY KEY,      
+    repo_id INTEGER REFERENCES repositories(repo_id),
+    state TEXT,                  
+    created_at TEXT,
+    closed_at TEXT,
+    comments_count INTEGER
+);
