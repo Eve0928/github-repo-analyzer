@@ -54,7 +54,7 @@ You can also open `github_data.db` in a GUI tool like [DB Browser for SQLite](ht
 
 | Query | What it answers |
 |---|---|
-| Fork-to-star ratio | which repo has more practical use vs. jsut viewed and admired? |
+| Fork-to-star ratio | Which repo has more practical use vs. just viewed and admired? |
 | Growth rate (stars/month) | Which repos have grown fastest since creation? |
 | Bus factor | Which repos depend heavily on a single contributor? |
 | Repo age vs. stars | Which newer repos broke into the top 100 fastest (breakout projects)? |
